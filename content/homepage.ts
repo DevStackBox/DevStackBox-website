@@ -72,6 +72,11 @@ export const homepage = {
       description: "Connect a folder, choose PHP, and configure local HTTPS.",
     },
     {
+      label: "HTTPS for local development on Windows",
+      href: "/docs/user-guide/local-https",
+      description: "Trust localhost and .test certificates, verify your site and resolve browser warnings.",
+    },
+    {
       label: "Upgrade in place",
       href: "/docs/getting-started/upgrading",
       description: "Update without losing your sites or data.",

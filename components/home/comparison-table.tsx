@@ -87,7 +87,7 @@ export function ComparisonTable() {
         </table>
       </div>
       <p className="mt-4 text-xs leading-6 text-muted-foreground">Checked {comparisonChecked}. <a href="https://www.apachefriends.org/download.html" className="link-primary">XAMPP downloads</a> · <a href="https://laragon.org/pricing" className="link-primary">Laragon pricing</a> · <a href="https://laragon.org/docs/faq" className="link-primary">Laragon features</a>.</p>
-      <div className="mt-5 flex flex-wrap gap-5 text-sm"><Link href="/xampp-alternative" className="link-primary">Compare XAMPP →</Link><Link href="/vs/laragon" className="link-primary">Compare Laragon →</Link><Link href="/vs/herd" className="link-primary">Compare Herd →</Link></div>
+      <div className="mt-5 flex flex-wrap gap-5 text-sm"><Link href="/xampp-alternative" className="link-primary">Compare DevStackBox and XAMPP for Windows →</Link><Link href="/vs/laragon" className="link-primary">Compare Laragon →</Link><Link href="/vs/herd" className="link-primary">Compare Herd →</Link></div>
     </section>
   );
 }

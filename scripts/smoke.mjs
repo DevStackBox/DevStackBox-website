@@ -30,6 +30,21 @@ for (const route of routes) {
   assert.ok(!/Content not found\.|Laragon Pro adds|Free tier limits/.test(html),route+" stale content");
 }
 const failures=[];
+const comparisonPath = "/xampp-alternative";
+const httpsGuidePath = "/docs/user-guide/local-https";
+for (const [from, to] of [
+  ["/", comparisonPath],
+  ["/", httpsGuidePath],
+  [comparisonPath, httpsGuidePath],
+  [comparisonPath, "/download"],
+  ["/docs/getting-started/installation", httpsGuidePath],
+]) {
+  assert.ok(htmlByPath.get(from).includes(`href="${to}"`), `${from} must link to ${to}`);
+}
+assert.ok(htmlByPath.get(httpsGuidePath).includes('href="https://www.devstackbox.com/download"'), "HTTPS guide links to the installer page");
+for (const page of [comparisonPath, httpsGuidePath]) {
+  assert.ok(guide.includes("https://www.devstackbox.com" + page), "AI guide links to " + page);
+}
 assert.ok(htmlByPath.get("/").includes('href="/DEVSTACKBOX.md"'), "homepage links to AI guide");
 const assets = new Set();
 for(const [route,html] of htmlByPath) {
