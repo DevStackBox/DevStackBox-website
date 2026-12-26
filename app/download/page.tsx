@@ -1,3 +1,4 @@
+import { ReleaseHighlights } from "@/components/marketing/release-highlights";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Download, ExternalLink, ShieldCheck } from "lucide-react";
@@ -87,6 +88,8 @@ export default async function DownloadPage() {
           ) : null}
         </div>
       </section>
+
+      <ReleaseHighlights tag={release?.tag_name} />
 
       <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
         <h2 className="text-2xl font-bold tracking-tight">Stack contents</h2>

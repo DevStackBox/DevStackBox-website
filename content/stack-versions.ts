@@ -2,14 +2,14 @@
 export const stackVersions = {
   php: {
     bundledBranch: "8.3",
-    bundledLabel: "8.3.38",
+    bundledLabel: "8.3",
     supportedBranches: ["8.5", "8.4", "8.3", "8.2"] as const,
     latestSupportedBranch: "8.5",
     onDemandBranches: ["8.5", "8.4", "8.2"] as const,
   },
-  apache: { bundledLabel: "2.4.72" },
-  mysql: { bundledLabel: "8.4.13.1 LTS" },
-  phpMyAdmin: { bundledLabel: "5.2.3" },
+  apache: { bundledLabel: "2.4" },
+  mysql: { bundledLabel: "8.4 LTS" },
+  phpMyAdmin: { bundledLabel: "5.2" },
 } as const;
 
 export const positioning = {

@@ -1,3 +1,4 @@
+import { ReleaseHighlights } from "@/components/marketing/release-highlights";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
 import { BottomDownloadCta } from "@/components/home/bottom-download-cta";
 import { CommunityCta } from "@/components/home/community-cta";
@@ -11,5 +12,5 @@ import { getLatestRelease, getRepoStats } from "@/lib/github";
 export const revalidate = 300;
 export default async function HomePage() {
   const [release, stats] = await Promise.all([getLatestRelease(), getRepoStats()]);
-  return <><HeroSection release={release} /><StackVersionsSection /><LatestReleaseBand release={release} /><FeatureShowcase /><ScreenshotGallery /><DocsPreview /><ComparisonTable /><CommunityCta stats={stats} /><BottomDownloadCta /></>;
+  return <><HeroSection release={release} /><StackVersionsSection /><LatestReleaseBand release={release} /><FeatureShowcase /><ReleaseHighlights tag={release?.tag_name} /><ScreenshotGallery /><DocsPreview /><ComparisonTable /><CommunityCta stats={stats} /><BottomDownloadCta /></>;
 }

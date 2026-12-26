@@ -1,3 +1,4 @@
+import { ReleaseHighlights } from "@/components/marketing/release-highlights";
 import { ReleaseBody } from "@/components/release-body";
 import { ReleaseChecksum } from "@/components/release-checksum";
 import type { Metadata } from "next";
@@ -69,6 +70,7 @@ export default async function WhatsNewPage() {
         )}
       </section>
 
+      <ReleaseHighlights tag={release.tag_name} />
       <nav aria-label="Release links" className="mt-12 flex flex-wrap gap-4 border-t border-border pt-8 text-sm">
         <Link href="/changelog" className="text-primary hover:underline">
           Full changelog
