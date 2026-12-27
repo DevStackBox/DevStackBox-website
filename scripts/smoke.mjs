@@ -68,8 +68,8 @@ const stable = htmlByPath.get("/download").match(/Latest stable: v?([\d.]+)/)?.[
 for (const route of ["/", "/download"]) {
   const html = htmlByPath.get(route);
   assert.ok(!html.includes("v0.1.23 preview"), route + " stale preview label");
-  if (stable && stable !== "0.1.23") continue;
-  if (stable === "0.1.23") assert.ok(html.includes("New in v0.1.23"), route + " release label");
+  if (stable === "0.1.24") assert.ok(html.includes("New in v0.1.24"), route + " release label");
+  assert.ok(!html.includes("New in v0.1.23"));
   assert.ok(html.includes('href="/docs/user-guide/php#composer"'), route + " Composer guide");
   assert.ok(html.includes('href="/docs/user-guide/settings#local-mcp"'), route + " MCP guide");
 
@@ -84,6 +84,12 @@ assert.equal(new Set(urls).size,urls.length,"duplicate sitemap URLs");
 assert.equal((await fetch(base+"/api/search?query=installation")).status,200);
 const downloadHtml = htmlByPath.get("/download");
 assert.match(downloadHtml, /Windows protected your PC/);
+assert.ok(downloadHtml.includes('id="update-restart"'));
+assert.ok(downloadHtml.includes("FEE2883006C22B7DA4603861DF83B9AFDA896A7DE94763E1B4CF991FB967D3CE"));
+if (stable === "0.1.24") {
+  assert.ok(downloadHtml.includes("3A2CBAD9C6D6807A3BF9D4D1DBDB904FC05AB2FC836883BD305F8A5A66819EFE"));
+  assert.ok(downloadHtml.includes("/download/v0.1.24/DevStackBox_0.1.24_x64-setup.exe"));
+}
 assert.match(downloadHtml, /Unknown publisher/);
 if (downloadHtml.includes("Installer SHA-256")) {
   assert.match(downloadHtml, />[A-F0-9]{64}<\/code>/);

@@ -3,10 +3,11 @@ import { Boxes, Plug } from "lucide-react";
 
 export function ReleaseHighlights({ tag }: { tag?: string }) {
   const version = tag?.replace(/^v/, "");
-  if (version && version !== "0.1.23") return null;
+  const restartPatch = version === "0.1.24";
   return (
     <section aria-labelledby="release-highlights" className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
-      <p className="eyebrow">New in v0.1.23</p>
+      <p className="eyebrow">{restartPatch ? "New in v0.1.24" : "Developer tools"}</p>
+      {restartPatch && <p className="mt-3 leading-7">Windows setup now waits until installation finishes to reopen DevStackBox. Updates preserve your local HTTPS preference. <Link className="link-primary" href="/download#update-restart">Read the update instructions →</Link></p>}
       <h2 id="release-highlights" className="text-section mt-3">Composer and Local MCP</h2>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <article className="rounded-2xl border border-border bg-card p-7">
@@ -30,7 +31,7 @@ export function ReleaseHighlights({ tag }: { tag?: string }) {
         </article>
       </div>
       <p className="mt-6 text-sm leading-6 text-muted-foreground">
-        DevStackBox v0.1.23 includes Apache 2.4.72, MySQL 8.4.13.1 LTS, PHP 8.3.38 and phpMyAdmin 5.2.3.
+        DevStackBox includes Apache 2.4.72, MySQL 8.4.13.1 LTS, PHP 8.3.38 and phpMyAdmin 5.2.3.
         Reopening the app brings your window forward. On quit, choose whether to stop managed services.{" "}
         <Link className="link-primary" href="/changelog">Read the changelog →</Link>
       </p>

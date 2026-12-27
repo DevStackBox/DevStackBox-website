@@ -109,8 +109,20 @@ export default async function DownloadPage() {
         </div>
       </section>
 
+      <section aria-labelledby="update-restart" className="mt-6 rounded-2xl border border-border bg-card p-6">
+        <h2 id="update-restart" className="text-xl font-semibold">Updating from v0.1.23</h2>
+        <p className="mt-2 leading-7">
+          Back up your sites and databases. Open <strong>About → Check Updates</strong> and select <strong>Download &amp; Install</strong>.
+          Let setup finish and wait for DevStackBox to reopen. If the app is already in the system tray, click its icon to show the window.
+        </p>
+        <p className="mt-2 leading-7">
+          If Visual C++ requests a Windows restart (code 3010), save your work and restart Windows.
+          Then open DevStackBox and check for updates again, or rerun the downloaded installer. Confirm the installed version in About.
+        </p>
+      </section>
+
       <section id="upgrade-recovery" aria-labelledby="recovery-title" className="mt-6 scroll-mt-24 rounded-2xl border border-border bg-card p-6">
-        <h2 id="recovery-title" className="text-xl font-semibold">Recover an interrupted upgrade to v0.1.23</h2>
+        <h2 id="recovery-title" className="text-xl font-semibold">Recover an interrupted Windows upgrade</h2>
         <p className="mt-3 leading-7">
           Before upgrading, export your databases and back up your sites and configuration outside the installation folder.
           If setup stops, keep both the old and new files. Do not uninstall or assume Windows rolled back the changes.
@@ -121,8 +133,15 @@ export default async function DownloadPage() {
           <li>If <code>_www_preserve</code> contains your original sites, move any current <code>www</code> to a separate safe location, then rename <code>_www_preserve</code> to <code>www</code>. If there is no preserved folder, leave <code>www</code> alone.</li>
           <li>In <code>phpmyadmin</code>, look for <code>config.inc.php.dsb-upgrade-backup</code>. If present, move any current <code>config.inc.php</code> to a private location outside the web root, then rename the backup to <code>config.inc.php</code>. If setup reports an old <code>phpmyadmin\setup</code> folder, move that folder outside all web roots before retrying.</li>
           <li>If a site or configuration is missing or you cannot identify the original files, <a className="link-primary" href="https://github.com/DevStackBox/DevStackBox/issues">ask for help</a> before continuing. Share the error and versions only. Keep configuration files, database contents and passwords private.</li>
-          <li>Verify the v0.1.23 installer checksum, run setup again in the same installation folder and approve the upgrade. Start the services and check your sites, phpMyAdmin settings, databases and important records before removing any backups.</li>
+          <li>Verify the installer checksum for the version you are installing, run setup again in the same installation folder and approve the upgrade. Start the services and check your sites, phpMyAdmin settings, databases and important records before removing any backups.</li>
         </ol>
+        <details className="mt-5 border-t border-border pt-4">
+          <summary className="cursor-pointer font-semibold">Recover a previous v0.1.23 environment</summary>
+          <p className="mt-3 leading-7">Use the previous installer only with matching backups in a separate clean environment. It lacks the v0.1.24 restart fixes.</p>
+          <a className="link-primary mt-3 inline-block" href="https://github.com/DevStackBox/DevStackBox/releases/download/v0.1.23/DevStackBox_0.1.23_x64-setup.exe">Download v0.1.23 for Windows x64</a>
+          <p className="mt-2 text-sm font-semibold">v0.1.23 SHA-256</p>
+          <code className="block select-all break-all text-sm">FEE2883006C22B7DA4603861DF83B9AFDA896A7DE94763E1B4CF991FB967D3CE</code>
+        </details>
         <details className="mt-5 border-t border-border pt-4">
           <summary className="cursor-pointer font-semibold">Fallback installer for a previous v0.1.22 environment</summary>
           <p className="mt-3 leading-7">
