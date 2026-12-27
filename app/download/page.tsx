@@ -109,6 +109,32 @@ export default async function DownloadPage() {
         </div>
       </section>
 
+      <section id="upgrade-recovery" aria-labelledby="recovery-title" className="mt-6 scroll-mt-24 rounded-2xl border border-border bg-card p-6">
+        <h2 id="recovery-title" className="text-xl font-semibold">Recover an interrupted upgrade to v0.1.23</h2>
+        <p className="mt-3 leading-7">
+          Before upgrading, export your databases and back up your sites and configuration outside the installation folder.
+          If setup stops, keep both the old and new files. Do not uninstall or assume Windows rolled back the changes.
+        </p>
+        <ol className="mt-4 list-decimal space-y-3 pl-5 leading-7 [overflow-wrap:anywhere]">
+          <li>Wait for setup to exit. Stop Apache and MySQL normally, quit DevStackBox from the tray and close PHP terminals. If services cannot shut down safely, stop here and get help.</li>
+          <li>Open your installation folder (usually <code>C:\devstackbox</code>). Copy it and <code>%LOCALAPPDATA%\devstackbox</code> to a new, private backup location outside any web root. Keep separate copies of projects stored elsewhere.</li>
+          <li>If <code>_www_preserve</code> contains your original sites, move any current <code>www</code> to a separate safe location, then rename <code>_www_preserve</code> to <code>www</code>. If there is no preserved folder, leave <code>www</code> alone.</li>
+          <li>In <code>phpmyadmin</code>, look for <code>config.inc.php.dsb-upgrade-backup</code>. If present, move any current <code>config.inc.php</code> to a private location outside the web root, then rename the backup to <code>config.inc.php</code>. If setup reports an old <code>phpmyadmin\setup</code> folder, move that folder outside all web roots before retrying.</li>
+          <li>If a site or configuration is missing or you cannot identify the original files, <a className="link-primary" href="https://github.com/DevStackBox/DevStackBox/issues">ask for help</a> before continuing. Share the error and versions only. Keep configuration files, database contents and passwords private.</li>
+          <li>Verify the v0.1.23 installer checksum, run setup again in the same installation folder and approve the upgrade. Start the services and check your sites, phpMyAdmin settings, databases and important records before removing any backups.</li>
+        </ol>
+        <details className="mt-5 border-t border-border pt-4">
+          <summary className="cursor-pointer font-semibold">Fallback installer for a previous v0.1.22 environment</summary>
+          <p className="mt-3 leading-7">
+            Use this older version only in a separate, clean recovery environment with compatible pre-upgrade backups.
+            It lacks the v0.1.23 security fixes. Never install it over a failed upgrade or point its older MySQL at a data folder already upgraded by v0.1.23.
+          </p>
+          <a className="link-primary mt-3 inline-block" href="https://github.com/DevStackBox/DevStackBox/releases/download/v0.1.22/DevStackBox_0.1.22_x64-setup.exe">Download v0.1.22 for Windows x64</a>
+          <p className="mt-2 text-sm font-semibold">v0.1.22 SHA-256</p>
+          <code className="mt-1 block select-all break-all text-sm">D9F54708F067AA7CA73C6C4348E49A09EAB2B2E70544C4C5ACA0E9DFFCFADB3B</code>
+        </details>
+      </section>
+
       <ReleaseHighlights tag={release?.tag_name} />
 
       <section className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">

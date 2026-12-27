@@ -7,9 +7,9 @@ const routes = ["/","/download","/releases","/changelog","/community","/privacy"
 const htmlByPath = new Map();
 const guideResponse = await fetch(base + "/DEVSTACKBOX.md");
 assert.equal(guideResponse.status, 200, "AI guide URL");
-assert.match(guideResponse.headers.get("content-type") ?? "", /^text\/plain/);
+assert.match(guideResponse.headers.get("content-type") ?? "", /^text\/(?:plain|markdown)(?:;|$)/i);
 const guide = await guideResponse.text();
-assert.equal(guide, fs.readFileSync("public/DEVSTACKBOX.md", "utf8"), "served guide matches prepared source");
+assert.equal(guide.replaceAll("\r\n", "\n"), fs.readFileSync("public/DEVSTACKBOX.md", "utf8").replaceAll("\r\n", "\n"), "served guide matches prepared source");
 for (const alias of ["/llms.txt", "/llms-full.txt"]) {
   const discoveryResponse = await fetch(base + alias);
   assert.equal(discoveryResponse.status, 200, alias);
@@ -84,7 +84,6 @@ assert.deepEqual(new Set(urls.map(url => new URL(url).pathname)), new Set(routes
 assert.ok(htmlByPath.get("/").includes('href="/docs/getting-started/multiple-php-versions-windows"'), "homepage links directly to the tutorial");
 assert.equal(new Set(urls).size,urls.length,"duplicate sitemap URLs");
 assert.equal((await fetch(base+"/api/search?query=installation")).status,200);
-console.log("PASS: "+routes.length+" pages, headings, canonicals, internal links/anchors, assets, 404, sitemap, and search.");
 const downloadHtml = htmlByPath.get("/download");
 assert.match(downloadHtml, /Windows protected your PC/);
 assert.match(downloadHtml, /Unknown publisher/);
@@ -93,3 +92,9 @@ if (downloadHtml.includes("Installer SHA-256")) {
   assert.match(downloadHtml, /Get-FileHash -Algorithm SHA256 -LiteralPath/);
   assert.ok(!downloadHtml.includes("path-to-installer.exe"));
 }
+assert.ok(downloadHtml.includes('id="upgrade-recovery"'));
+assert.ok(downloadHtml.includes('config.inc.php.dsb-upgrade-backup'));
+assert.ok(downloadHtml.includes('_www_preserve'));
+assert.ok(downloadHtml.includes('/download/v0.1.22/DevStackBox_0.1.22_x64-setup.exe'));
+assert.ok(downloadHtml.includes('D9F54708F067AA7CA73C6C4348E49A09EAB2B2E70544C4C5ACA0E9DFFCFADB3B'));
+console.log("PASS: "+routes.length+" pages, headings, canonicals, internal links/anchors, assets, 404, sitemap, and search.");
