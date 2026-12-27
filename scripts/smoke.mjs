@@ -85,3 +85,11 @@ assert.ok(htmlByPath.get("/").includes('href="/docs/getting-started/multiple-php
 assert.equal(new Set(urls).size,urls.length,"duplicate sitemap URLs");
 assert.equal((await fetch(base+"/api/search?query=installation")).status,200);
 console.log("PASS: "+routes.length+" pages, headings, canonicals, internal links/anchors, assets, 404, sitemap, and search.");
+const downloadHtml = htmlByPath.get("/download");
+assert.match(downloadHtml, /Windows protected your PC/);
+assert.match(downloadHtml, /Unknown publisher/);
+if (downloadHtml.includes("Installer SHA-256")) {
+  assert.match(downloadHtml, />[A-F0-9]{64}<\/code>/);
+  assert.match(downloadHtml, /Get-FileHash -Algorithm SHA256 -LiteralPath/);
+  assert.ok(!downloadHtml.includes("path-to-installer.exe"));
+}

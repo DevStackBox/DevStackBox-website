@@ -62,7 +62,7 @@ export default async function DownloadPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-background p-5 sm:p-6">
+        <div className="min-w-0 rounded-2xl border border-border bg-background p-5 sm:p-6">
           <div className="flex items-start gap-3">
             <span className="rounded-xl bg-primary/10 p-2.5 text-primary"><ShieldCheck className="size-5" /></span>
             <div>
@@ -79,13 +79,33 @@ export default async function DownloadPage() {
           ) : (
             <p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">The installer details will appear here when GitHub release data is available.</p>
           )}
-          {checksum ? (
-            <div className="mt-5 rounded-xl bg-muted p-4">
-              <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><Check className="size-4 text-primary" />SHA-256 checksum</p>
-              <code className="mt-2 block break-all font-mono text-xs leading-relaxed">{checksum}</code>
-              <p className="mt-3 text-xs leading-6">In PowerShell, run <code>Get-FileHash -Algorithm SHA256 &quot;path-to-installer.exe&quot;</code> and compare the full hash.</p>
+          {checksum && installer ? (
+            <div className="mt-5 min-w-0 rounded-xl border border-primary/30 bg-primary/5 p-4">
+              <h3 className="flex items-center gap-2 font-semibold"><Check aria-hidden="true" className="size-4 text-primary" />Installer SHA-256</h3>
+              <code className="mt-2 block select-all break-all font-mono text-sm leading-relaxed">{checksum}</code>
+              <p className="mt-3 text-sm leading-6">Open PowerShell in your download folder and run</p>
+              <code className="mt-2 block select-all break-all font-mono text-sm leading-relaxed">Get-FileHash -Algorithm SHA256 -LiteralPath &apos;{installer.name.replaceAll("'", "''")}&apos;</code>
+              <p className="mt-3 text-sm leading-6">Compare all 64 characters with the GitHub checksum above. If they differ, delete the file and download it again from the official release.</p>
             </div>
+          ) : installer ? (
+            <p className="mt-5 text-sm">GitHub has not supplied a SHA-256 checksum for this installer. Check the <a className="link-primary" href={release?.html_url}>release files</a> for verification details.</p>
           ) : null}
+        </div>
+      </section>
+
+      <section aria-labelledby="smartscreen" className="mt-6 rounded-2xl border border-border bg-card p-6">
+        <h2 id="smartscreen" className="text-xl font-semibold">Why Windows may warn you</h2>
+        <p className="mt-2 leading-7">
+          This installer is unsigned. Microsoft Defender SmartScreen may say &ldquo;Windows protected your PC&rdquo; and Windows may show &ldquo;Unknown publisher&rdquo;.
+          Check that you downloaded it from the official DevStackBox GitHub release and verify its SHA-256 before opening it.
+        </p>
+        <p className="mt-2 leading-7">
+          If the file matches and you trust the source, select <strong>More info</strong> and then <strong>Run anyway</strong> if available.
+          Installation requires administrator approval. If Windows reports malware or your organization blocks installation, stop.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-4">
+          <Link href="/docs/faq#why-does-windows-smartscreen-warn-about-the-installer" className="link-primary">SmartScreen FAQ</Link>
+          <Link href="/security" className="link-primary">Security guidance</Link>
         </div>
       </section>
 
@@ -96,17 +116,7 @@ export default async function DownloadPage() {
         <div className="mt-6">
           <StackIncludedPanel />
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          The installer is not Windows Authenticode-signed, so SmartScreen may show an unknown publisher. Verify the file and its source before running it. See{" "}
-          <Link href="/docs/faq#why-does-windows-smartscreen-warn-about-the-installer" className="link-primary">
-            SmartScreen FAQ
-          </Link>{" "}
-          and our{" "}
-          <Link href="/security" className="link-primary">
-            security page
-          </Link>
-          .
-        </p>
+
       </section>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
