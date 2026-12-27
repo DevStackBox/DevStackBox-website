@@ -3,18 +3,11 @@ import { Boxes, Plug } from "lucide-react";
 
 export function ReleaseHighlights({ tag }: { tag?: string }) {
   const version = tag?.replace(/^v/, "");
-  if (version && !["0.1.22", "0.1.23"].includes(version)) return null;
-  const current = version === "0.1.23";
+  if (version && version !== "0.1.23") return null;
   return (
     <section aria-labelledby="release-highlights" className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
-      <p className="eyebrow">{current ? "New in v0.1.23" : "v0.1.23 preview"}</p>
+      <p className="eyebrow">New in v0.1.23</p>
       <h2 id="release-highlights" className="text-section mt-3">Composer and Local MCP</h2>
-      {!current && (
-        <p className="mt-3 text-muted-foreground">
-          The v0.1.22 installer does not include these tools.{" "}
-          <Link className="link-primary" href="/releases">Check published releases</Link>
-        </p>
-      )}
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <article className="rounded-2xl border border-border bg-card p-7">
           <Boxes aria-hidden className="size-6 text-primary" />
@@ -37,7 +30,7 @@ export function ReleaseHighlights({ tag }: { tag?: string }) {
         </article>
       </div>
       <p className="mt-6 text-sm leading-6 text-muted-foreground">
-        The v0.1.23 {current ? "release" : "candidate"} includes Apache 2.4.72, MySQL 8.4.13.1 LTS, PHP 8.3.38 and phpMyAdmin 5.2.3.
+        DevStackBox v0.1.23 includes Apache 2.4.72, MySQL 8.4.13.1 LTS, PHP 8.3.38 and phpMyAdmin 5.2.3.
         Reopening the app brings your window forward. On quit, choose whether to stop managed services.{" "}
         <Link className="link-primary" href="/changelog">Read the changelog →</Link>
       </p>

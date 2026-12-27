@@ -67,14 +67,12 @@ assert.equal((await fetch(base+"/not-a-real-page")).status,404);
 const stable = htmlByPath.get("/download").match(/Latest stable: v?([\d.]+)/)?.[1];
 for (const route of ["/", "/download"]) {
   const html = htmlByPath.get(route);
-  if (stable && !["0.1.22", "0.1.23"].includes(stable)) continue;
-  if (stable === "0.1.22") assert.ok(html.includes("v0.1.23 preview"), route + " preview label");
+  assert.ok(!html.includes("v0.1.23 preview"), route + " stale preview label");
+  if (stable && stable !== "0.1.23") continue;
   if (stable === "0.1.23") assert.ok(html.includes("New in v0.1.23"), route + " release label");
   assert.ok(html.includes('href="/docs/user-guide/php#composer"'), route + " Composer guide");
   assert.ok(html.includes('href="/docs/user-guide/settings#local-mcp"'), route + " MCP guide");
-  if (html.includes("v0.1.23 preview")) {
-    assert.ok(!html.includes("/download/v0.1.23/"), route + " must not offer preview installers");
-  }
+
 }
 assert.ok(htmlByPath.get("/changelog").includes("Composer 2.11.4"));
 assert.ok(htmlByPath.get("/changelog").includes("Local MCP"));
