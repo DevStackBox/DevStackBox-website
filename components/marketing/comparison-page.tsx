@@ -10,6 +10,6 @@ export function ComparisonPage({title,intro,competitor,rows,tradeoff,source,sour
     <section className="mt-12 max-w-3xl"><h2 className="text-2xl font-semibold">Which fits your work?</h2><p className="mt-4 leading-8 text-muted-foreground">{tradeoff}</p><Link href="/docs/getting-started/multiple-php-versions-windows" className="link-primary mt-4 inline-block">Try two PHP versions side by side on Windows</Link></section>
     <div className="mt-10 flex flex-wrap gap-3"><Link href="/download" className="btn-primary">Download for Windows</Link><Link href="/migrate-from-xampp" className="btn-secondary">Moving from XAMPP?</Link></div>
     {children}
-    <nav aria-label="Other comparisons" className="mt-12 flex flex-wrap gap-5 border-t border-border pt-6 text-sm"><Link href="/xampp-alternative" className="link-primary">XAMPP</Link><Link href="/vs/laragon" className="link-primary">Laragon</Link><Link href="/vs/herd" className="link-primary">Herd</Link></nav>
+    <nav aria-label="Other comparisons" className="mt-12 flex flex-wrap gap-5 border-t border-border pt-6 text-sm"><Link href="/xampp-alternative" className="link-primary">XAMPP</Link><Link href="/vs/laragon" className="link-primary">Laragon</Link><Link href="/vs/herd" className="link-primary">Herd</Link><Link href="/vs/wamp" className="link-primary">WampServer</Link><Link href="/vs/mamp" className="link-primary">MAMP</Link></nav>
   </div>;
 }

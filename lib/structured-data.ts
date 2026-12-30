@@ -6,6 +6,40 @@ export const ORGANIZATION_LOGO = `${siteConfig.url}/brand/icon-512.png`;
 
 type Breadcrumb = { label: string; href?: string };
 
+// Mirrors the "Frequently asked" section of docs/user-guide/local-mcp.
+// Structured data must match visible page content.
+const MCP_FAQ_ENTRIES = [
+  {
+    question: "Does this expose my machine to the internet?",
+    answer:
+      "No. There is no network listener. The transport is a local named pipe and the client must run as you, on the same computer.",
+  },
+  {
+    question: "Does it run when DevStackBox is closed?",
+    answer: "No. Closing the app ends every session.",
+  },
+  {
+    question: "Which clients work?",
+    answer:
+      "Any client that launches a local stdio MCP server. Claude Code and VS Code have both been exercised against it.",
+  },
+  {
+    question: "Can an AI client edit my code?",
+    answer:
+      "Not through this server. Code editing stays in your editor; the MCP integration covers DevStackBox operations.",
+  },
+  {
+    question: "Can it change PHP or start services without asking?",
+    answer:
+      "No. Those are action requests, each needing Approve once inside 60 seconds.",
+  },
+  {
+    question: "What if a request times out?",
+    answer:
+      "Check the local result before retrying, and reuse the same request_id.",
+  },
+];
+
 const FAQ_ENTRIES = [
   {
     question: "What is DevStackBox?",
@@ -134,11 +168,11 @@ export function breadcrumbSchema(crumbs: Breadcrumb[]) {
   };
 }
 
-export function faqPageSchema() {
+export function faqPageSchema(entries = FAQ_ENTRIES) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ_ENTRIES.map((entry) => ({
+    mainEntity: entries.map((entry) => ({
       "@type": "Question",
       name: entry.question,
       acceptedAnswer: {
@@ -168,5 +202,6 @@ export function docPageSchemas({
   const breadcrumbs = breadcrumbSchema(crumbs);
   if (breadcrumbs) schemas.push(breadcrumbs);
   if (slug === "faq") schemas.push(faqPageSchema());
+  if (slug === "user-guide/local-mcp") schemas.push(faqPageSchema(MCP_FAQ_ENTRIES));
   return schemas;
 }
